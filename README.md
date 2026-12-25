@@ -1,3 +1,12 @@
 # Echo State Networks for Chua’s Circuit
 
-This project investigates whether evolving the topology of an echo state network improves voltage forecasts from noisy measurements of Chua’s circuit. The [Julia simulation](experiments/chua.jl) uses fourth-order Runge–Kutta integration to study the double-scroll attractor and sensitivity to initial conditions in the [report](report/main.typ).
+A genetic algorithm evolves reservoir topology and dynamics to forecast voltage from noisy measurements of Chua’s circuit. The [report](report/main.typ) compares the evolved networks with random search, a fixed configuration, and a last-value forecast.
+
+```sh
+julia --project=. experiments/diode.jl
+julia --project=. experiments/chua.jl
+julia --project=. experiments/reservoir.jl
+julia --project=. -t auto experiments/search.jl
+julia --project=. -t auto experiments/evaluate.jl
+typst compile --root . report/main.typ
+```
