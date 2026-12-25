@@ -45,17 +45,19 @@ function trajectory(initial::NTuple{3, Real}; samples::Int, dt = 0.05,
     return states
 end
 
-function count_switches(xs)
+function switch_indices(xs)
     side = 0
-    switches = 0
-    for x in xs
+    switches = Int[]
+    for (i, x) in enumerate(xs)
         abs(x) < 1 && continue
         if side * x < 0
-            switches += 1
+            push!(switches, i)
         end
         side = sign(x)
     end
     return switches
 end
+
+count_switches(xs) = length(switch_indices(xs))
 
 end
